@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cxayo3ixm3nm8"]
+
+[ext_resource type="PackedScene" uid="uid://b4p7kj4x0ipo7" path="res://african_grey_parrot.glb" id="1_7k104"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4kxuq"]
+size = Vector3(0.7251587, 1.3081055, 2.069275)
+
+[node name="enemy" type="CharacterBody3D" unique_id=25137034]
+
+[node name="Sketchfab_Scene" parent="." unique_id=2044273978 instance=ExtResource("1_7k104")]
+
+[node name="AttackCooldown" type="Timer" parent="." unique_id=1449470206]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=16194432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011871338, 0.671875, 0.3031311)
+shape = SubResource("BoxShape3D_4kxuq")
