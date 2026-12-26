@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://bb4iitygmuf1p"]
+
+[ext_resource type="Texture2D" uid="uid://i6x03amjwsi2" path="res://OIP.webp" id="1_noarx"]
+[ext_resource type="Script" uid="uid://cmvmsjyj4b3ju" path="res://node_3d.gd" id="1_r3fl7"]
+[ext_resource type="Script" uid="uid://bedeii45trb5q" path="res://character_body_3d.gd" id="2_a0tk4"]
+[ext_resource type="PackedScene" uid="uid://cunay40r45de5" path="res://enemy.tscn" id="2_jka67"]
+[ext_resource type="PackedScene" uid="uid://d2hqhjoumaq0x" path="res://vania_enemy.glb" id="4_r3fl7"]
+
+[sub_resource type="Environment" id="Environment_f1lwk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r3fl7"]
+albedo_texture = ExtResource("1_noarx")
+
+[sub_resource type="BoxMesh" id="BoxMesh_f1lwk"]
+size = Vector3(200, 0.01, 200)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7k3an"]
+size = Vector3(200, 0.01, 200)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f1lwk"]
+height = 4.5895996
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_t4fya"]
+radius = 3.3400567
+
+[node name="Node3D" type="Node3D" unique_id=325688268 node_paths=PackedStringArray("spawn_points")]
+script = ExtResource("1_r3fl7")
+enemy_scene = ExtResource("2_jka67")
+spawn_points = [NodePath("SpawnPoints/Marker3D"), NodePath("SpawnPoints/Marker3D2"), NodePath("SpawnPoints/Marker3D3"), NodePath("SpawnPoints/Marker3D4"), NodePath("SpawnPoints/Marker3D5")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=531851571]
+environment = SubResource("Environment_f1lwk")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=287719599]
+transform = Transform3D(1, 0, 0, 0, 0.39039516, 0.9206474, 0, -0.9206474, 0.39039516, 0, 47.27368, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=278375962]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1488125873]
+material_override = SubResource("StandardMaterial3D_r3fl7")
+mesh = SubResource("BoxMesh_f1lwk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1399185991]
+shape = SubResource("BoxShape3D_7k3an")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=414592121 groups=["player"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.015675068)
+script = ExtResource("2_a0tk4")
+
+[node name="hero" parent="CharacterBody3D" unique_id=134076043 instance=ExtResource("4_r3fl7")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1554510592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2818604, 0)
+shape = SubResource("CapsuleShape3D_f1lwk")
+
+[node name="CameraPivot" type="Node3D" parent="CharacterBody3D" unique_id=1018003242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.4305115, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/CameraPivot" unique_id=1952701259]
+transform = Transform3D(-0.9985682, 0.025917765, -0.046795692, 0.016239617, 0.9803798, 0.1964474, 0.05096903, 0.19540626, -0.97939706, -0.08981991, 2.1303463, -4.9492183)
+
+[node name="AttackArea" type="Area3D" parent="CharacterBody3D" unique_id=155232523]
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D/AttackArea" unique_id=356240573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0629263, 0, 0)
+shape = SubResource("SphereShape3D_t4fya")
+
+[node name="SpawnPoints" type="Node3D" parent="." unique_id=1021170430]
+
+[node name="Marker3D" type="Marker3D" parent="SpawnPoints" unique_id=1925087575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.384476, 0, 64.99914)
+
+[node name="Marker3D2" type="Marker3D" parent="SpawnPoints" unique_id=1464470388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.29087, 0, -83.531364)
+
+[node name="Marker3D3" type="Marker3D" parent="SpawnPoints" unique_id=1455420904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.72836, 0, 0)
+
+[node name="Marker3D4" type="Marker3D" parent="SpawnPoints" unique_id=995524074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.215927, 0, 70.06205)
+
+[node name="Marker3D5" type="Marker3D" parent="SpawnPoints" unique_id=861064946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.93554, 0, -70.364395)

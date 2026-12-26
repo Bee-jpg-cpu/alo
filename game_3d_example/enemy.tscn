@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cunay40r45de5"]
+
+[ext_resource type="PackedScene" uid="uid://dosna0cm6vmxp" path="res://vania.glb" id="1_7k104"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4gyqm"]
+size = Vector3(1, 4.1124268, 1)
+
+[node name="Enemy" type="CharacterBody3D" unique_id=743906151 groups=["enemy"]]
+collision_layer = 2
+
+[node name="EnemyModel" parent="." unique_id=1432904551 instance=ExtResource("1_7k104")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4207878, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1594798792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5562134, 0)
+shape = SubResource("BoxShape3D_4gyqm")
+
+[node name="AttackCooldown" type="Timer" parent="." unique_id=893797789]
